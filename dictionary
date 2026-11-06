@@ -1,0 +1,7 @@
+d={"name":"Aarav","age":"13","food":"ice cream"}
+print(d)
+for i in d:
+    print(d[i])
+
+print(d.keys())
+print(d.values())
