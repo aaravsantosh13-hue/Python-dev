@@ -1,0 +1,45 @@
+import pgzrun
+from random import randint
+
+WIDTH = 700
+HEIGHT = 700
+TITLE = "Shoot the robot!"
+
+robot = Actor("Robot", (50, 50))
+
+message = ""
+
+def draw() :
+
+    screen.clear()
+    screen.fill("#000000")
+    robot.draw()
+    screen.draw.text(message, center = (0,0), fontsize = 25)
+
+def place_robot() :
+
+    robot.x = randint(50, WIDTH - 50)
+    robot.y = randint(50, HEIGHT - 50)
+
+def on_mouse_up(pos) :
+
+    global message
+    if robot.collidepoint(pos) :
+
+        message = "Good shot!"
+        place_robot()
+
+    else :
+
+        message = "You missed..."
+
+place_robot()
+
+pgzrun.go()
+
+
+
+
+
+
+

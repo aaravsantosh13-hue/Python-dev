@@ -1,0 +1,14 @@
+import pgzrun
+import random
+
+WIDTH = 800
+HEIGHT = 800
+
+def draw():
+
+    screen.clear()
+    screen.draw.filled_circle((300, 200), 50, "White")
+
+pgzrun.go()
+
+
