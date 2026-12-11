@@ -1,0 +1,34 @@
+import pgzrun, random
+
+WIDTH = 800
+HEIGHT = 800
+
+actor1 = Actor("flower",(600, 400))
+actor2 = Actor("bumblebee",(0, 400))
+
+def draw() :
+
+    screen.clear()
+    screen.fill("white")
+
+    actor1.draw()
+    actor2.draw()
+
+    screen.draw.text("Use arrow keys to move the bumblebee.", (10, 10), fontsize=25, color="black")
+
+def update() :
+
+    if keyboard.left :
+        actor2.x -= 5
+    if keyboard.right :
+        actor2.x += 5
+    if keyboard.down :
+        actor2.y += 5
+    if keyboard.up :
+        actor2.y -= 5
+
+    if actor2.colliderect(actor1) :
+        print("Bumblebee reached the flower!")
+
+pgzrun.go() 
+
